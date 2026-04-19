@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: moneyos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: moneyos
+    ports:
+      - "5432:5432"
+    volumes:
+      - moneyos_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  moneyos_postgres_data:
