@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id                    String    @id @default(uuid()) @db.Uuid
+  name                  String
+  email                 String    @unique
+  avatarUrl             String?   @map("avatar_url")
+  mode                  UserMode
+  incomePaise           BigInt    @map("income_paise")
+  fixedCostsPaise       BigInt    @map("fixed_costs_paise")
+  moneyPeriodStart      DateTime  @map("money_period_start") @db.Date
+  goal                  String?
+  goalAmountPaise       BigInt?   @map("goal_amount_paise")
+  currentStreak         Int       @default(0) @map("current_streak")
+  longestStreak         Int       @default(0) @map("longest_streak")
+  streakLastChecked     DateTime? @map("streak_last_checked") @db.Date
+  survivalModeActive    Boolean   @default(false) @map("survival_mode_active")
+  survivalPlanDayNumber Int       @default(0) @map("survival_plan_day_number")
+  onboardingCompleted   Boolean   @default(false) @map("onboarding_completed")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  lastActiveAt          DateTime? @map("last_active_at")
+
+  @@map("profiles")
+}
+
+enum UserMode {
+  student
+  professional
+  freelancer
+}
